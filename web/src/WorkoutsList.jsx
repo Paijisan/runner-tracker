@@ -1,14 +1,19 @@
 // CONTRACT:
-// Fetch GET {VITE_API_BASE}/workouts and render loading/error/empty/list.
-// Each item shows: date — {km} km — {pace mm:ss/km}
-
+// - Fetch GET {VITE_API_BASE}/workouts on mount
+// - Show "Loading workouts…" while loading
+// - Show "Failed to load workouts: <msg>" if any error
+// - If items=[], show "No workouts yet."
+// - Else list each: date — km — pace(mm:ss/km) — notes?
 import { useEffect, useState } from 'react'
 
 function formatPace(secPerKm) {
   // TODO-1: if secPerKm is null/NaN/Infinity, return '—'
+  if (secPerKm == null || !Number.isFinite(secPerKm)) return '-'
   // TODO-2: compute minutes (floor) and seconds (round)
+  minutes = floor(secPerKm / 60)
+  seconds = 
   // TODO-3: return `${m}:${ss}/km` with seconds padded to 2 digits
-}
+} return f"{}
 
 export default function WorkoutsList() {
   // TODO-4: create state: items (initial null) and error (initial '')
