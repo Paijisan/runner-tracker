@@ -11,12 +11,14 @@ function formatPace(secPerKm) {
   if (secPerKm == null || !Number.isFinite(secPerKm)) return '-'
   // TODO-2: compute minutes (floor) and seconds (round)
   minutes = floor(secPerKm / 60)
-  seconds = 
+  seconds = round(secPerKm % 60)
   // TODO-3: return `${m}:${ss}/km` with seconds padded to 2 digits
-} return f"{}
+} return `${minutes}:${seconds.toString().padStart(2, "0")}/km`
 
 export default function WorkoutsList() {
   // TODO-4: create state: items (initial null) and error (initial '')
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState("");
   // const [items, setItems] = ...
   // const [error, setError] = ...
 
@@ -26,6 +28,16 @@ export default function WorkoutsList() {
     //   if !res.ok -> read text, throw Error('HTTP ' + res.status + ' ' + text.slice(0,120))
     //   else -> res.json() -> setItems(data.items || [])
     // TODO-7: catch(e) -> setError(String(e))
+    const base = import.meta.ENV.VITE_APT_BASE;
+    const url = '${base}/workouts';
+
+     useEffect(() => {
+    const base = import.meta.env.VITE_API_BASE
+    const url = `${base}/workouts`
+    fetch(url)
+      .then(r => r.ok ? r.json() : r.text().then(t => { throw new Error(`HTTP ${r.status} ${t}`) }))
+      .then(data => setItems(Array.isArray(data.items) ? data.items : []))
+      .catch(e => setError(String(e)))
   }, [])
 
   // TODO-8: render states in this order:
